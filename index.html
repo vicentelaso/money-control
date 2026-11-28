@@ -177,9 +177,11 @@ sup{font-family:"Inter Tight",system-ui,sans-serif;font-size:.54em;font-weight:6
 .total-ch{
   flex:none;width:34px;height:34px;border-radius:99px;display:grid;place-items:center;
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:var(--on-deep-mute);
-  font-size:19px;line-height:1;transition:background .15s,color .15s,transform .15s;
+  transition:background .15s,color .15s;
 }
-.total-row:hover .total-ch{background:rgba(255,255,255,.16);color:var(--on-deep);transform:translateX(2px)}
+.total-ch svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.total-row:hover .total-ch{background:rgba(255,255,255,.16);color:var(--on-deep)}
 .total-row:focus-visible{outline:2px solid rgba(227,187,102,.55);outline-offset:7px;border-radius:16px}
 .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;position:relative;cursor:pointer}
 .meta .txt{color:var(--on-deep-mute);font-size:14.5px}
@@ -432,9 +434,49 @@ sup{font-family:"Inter Tight",system-ui,sans-serif;font-size:.54em;font-weight:6
   font-family:"Fraunces",Georgia,serif;font-size:26px;letter-spacing:-.02em;color:var(--ink)}
 .monto-row.chico input:focus{outline:none}
 .monto-row.chico input::placeholder{color:var(--faint);opacity:.45}
-.mon-ops{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 18px}
-.mon-ops button{background:var(--bg-2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:9px 14px;font-size:13.5px;font-weight:600}
-.mon-ops button[aria-pressed="true"]{background:linear-gradient(150deg,var(--gold),var(--gold-2));border-color:transparent;color:#191203}
+.mon-ops{margin:-10px 0 16px}
+.mon-link{background:none;border:none;padding:0;color:var(--azul);font-size:13.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.mon-link:hover{color:var(--ink)}
+.mon-link.apagado{color:var(--faint);font-weight:500}
+.mon-link.apagado:hover{color:var(--muted)}
+.mon-sep{color:var(--line);margin:0 9px;font-size:13px}
+.mon-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* buscador de monedas */
+.mon-busca{display:flex;align-items:center;gap:10px;background:var(--bg-2);border:1px solid var(--line);
+  border-radius:14px;padding:0 14px;margin:0 0 6px;height:50px}
+.mon-busca svg{width:18px;height:18px;fill:none;stroke:var(--faint);stroke-width:2;
+  stroke-linecap:round;flex:none}
+.mon-busca input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--ink);
+  font-size:16px;font-family:inherit;height:100%;padding:0;-webkit-appearance:none}
+.mon-busca input::placeholder{color:var(--faint)}
+.mon-busca input::-webkit-search-cancel-button{display:none}
+.mon-busca button{background:none;border:none;color:var(--faint);font-size:22px;line-height:1;padding:0 2px;flex:none}
+.mon-grupo{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--faint);margin:20px 0 4px}
+.mon-fila{display:flex;align-items:center;gap:13px;width:100%;background:none;border:none;
+  border-top:1px solid var(--line-soft);padding:13px 2px;text-align:left;cursor:pointer}
+.mon-fila:hover{background:rgba(255,255,255,.03)}
+.mon-grupo + .mon-fila{border-top:none}
+.mon-sig{flex:none;width:46px;height:46px;border-radius:14px;background:var(--bg-2);
+  border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;
+  color:var(--muted);font-family:"Fraunces",Georgia,serif}
+.mon-fila[aria-pressed="true"] .mon-sig{background:linear-gradient(150deg,var(--gold),var(--gold-2));
+  border-color:transparent;color:#191203}
+.mon-q{flex:1;min-width:0}
+.mon-q b{display:block;font-size:15px;font-weight:600;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mon-q span{display:block;font-size:12.5px;color:var(--faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mon-val{flex:none;text-align:right;font-size:13px;color:var(--muted);font-weight:600;
+  font-family:"Fraunces",Georgia,serif;max-width:40%}
+.mon-val small{display:block;font-size:11px;color:var(--faint);font-weight:500;
+  font-family:"Inter Tight",system-ui,sans-serif;letter-spacing:.04em}
+.mon-nada{color:var(--faint);font-size:14.5px;padding:26px 2px;line-height:1.6}
+#winMon{z-index:72;box-shadow:0 -24px 60px -16px rgba(0,0,0,.9),var(--sh-3)}
+body.mon-abierta{overflow:hidden}
 .mon-eq{font-size:14.5px;color:var(--muted);margin:-8px 0 16px;line-height:1.5}
 .mon-eq b{color:var(--ink);font-weight:600}
 .mon-eq small{display:block;color:var(--faint);font-size:12.5px;margin-top:3px}
@@ -853,6 +895,19 @@ textarea.inp{min-height:120px;resize:vertical;font-size:13px;font-family:ui-mono
 .acc:last-of-type{border-bottom:none}
 .acc-h{width:100%;display:flex;align-items:center;gap:12px;background:none;border:none;padding:15px 0;font-size:15.5px;font-weight:600;text-align:left;color:var(--ink)}
 .acc-h .chev{margin-left:auto}
+.sec-h{
+  width:100%;display:flex;align-items:center;gap:11px;background:none;border:none;padding:0;
+  font-family:inherit;font-size:16px;font-weight:650;letter-spacing:-.01em;color:var(--ink);
+  text-align:left;cursor:pointer;
+}
+.sec-h::before{content:"";width:3px;height:16px;border-radius:99px;
+  background:linear-gradient(180deg,var(--gold),var(--gold-2));flex:none}
+.sec-h .chev{margin-left:auto;width:19px;height:19px;fill:none;stroke:var(--faint);
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+.sec-h[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.sec-h:hover .chev{stroke:var(--ink)}
+.sec-h .cuantos{font-size:12.5px;font-weight:600;color:var(--faint);margin-left:auto}
+.sec-h .cuantos + .chev{margin-left:10px}
 .acc-h[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .acc-b{font-size:14.5px;color:var(--muted);line-height:1.65;padding:0 0 18px}
 .acc-b p{margin:0 0 11px}
@@ -1066,7 +1121,7 @@ body.acceso-on #winInstalar{z-index:100}
       </div>
       <div class="total-row" id="verMes" role="button" tabindex="0" aria-label="Ver el detalle del mes">
         <span class="total num" id="total">$0</span>
-        <span class="total-ch" aria-hidden="true">›</span>
+        <span class="total-ch" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/></svg></span>
       </div>
       <div class="meta">
         <span class="delta" id="delta" hidden></span>
@@ -1345,6 +1400,18 @@ body.acceso-on #winInstalar{z-index:100}
   <div id="cmCuerpo"></div>
 </div>
 
+<!-- Monedas -->
+<div class="win" id="winMon" hidden role="dialog" aria-label="Elegir moneda">
+  <div class="win-top"><h2><button class="volver" id="cerrarMon" aria-label="Volver">‹</button>Moneda</h2></div>
+  <div class="mon-busca">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+    <input id="monBuscar" type="search" autocomplete="off" autocorrect="off" spellcheck="false"
+           placeholder="Busca una moneda o un país" aria-label="Buscar moneda o país">
+    <button type="button" id="monLimpiar" aria-label="Limpiar" hidden>×</button>
+  </div>
+  <div id="monRes"></div>
+</div>
+
 <!-- Pagos recurrentes -->
 <div class="win" id="winRec" hidden role="dialog" aria-label="Pagos recurrentes">
   <div class="win-top"><h2><button class="volver" id="cerrarRec" aria-label="Volver">‹</button>Pagos recurrentes</h2></div>
@@ -1431,11 +1498,13 @@ body.acceso-on #winInstalar{z-index:100}
   </div>
 
   <div class="sec" id="secMonedas">
-    <h3>Monedas</h3>
-    <div class="nota" style="margin-top:0">Los gastos siempre se guardan en pesos. Elige cuáles quieres poder usar al anotar.</div>
-    <div id="monLista" style="margin-top:10px"></div>
-    <div class="nota" id="monEstado">—</div>
-    <div class="btnrow" style="margin-top:12px"><button class="btn2" id="monActualizar">Actualizar valores</button></div>
+    <button class="sec-h acc-h" data-acc="smon" aria-expanded="false">Monedas<span class="cuantos" id="monCuantas"></span><svg class="chev" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
+    <div class="acc-b" data-cuerpo="smon" hidden>
+      <div class="nota" style="margin-top:12px">Los gastos siempre se guardan en pesos. Estas son las que te aparecen arriba al anotar; el resto están en el buscador.</div>
+      <div id="monLista" style="margin-top:10px"></div>
+      <div class="nota" id="monEstado">—</div>
+      <div class="btnrow" style="margin-top:12px"><button class="btn2" id="monActualizar">Actualizar valores</button></div>
+    </div>
   </div>
 
   <div class="sec" id="secHistorial">
@@ -1473,8 +1542,8 @@ body.acceso-on #winInstalar{z-index:100}
   </div>
 
   <div class="sec">
-    <h3>Copias en este equipo</h3>
-    <div id="copiasLista"></div>
+    <button class="sec-h acc-h" data-acc="scop" aria-expanded="false">Copias en este equipo<span class="cuantos" id="copiasCuantas"></span><svg class="chev" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
+    <div class="acc-b" data-cuerpo="scop" hidden><div id="copiasLista"></div></div>
   </div>
 
   <div class="sec">
@@ -2058,19 +2127,47 @@ function recortar(t){ return String(t == null ? "" : t).slice(0, MAX_TXT); }
    Todo se guarda convertido a pesos, así que los gastos de antes
    siguen intactos. El gasto recuerda en qué moneda se anotó.
    ============================================================ */
-var MONEDAS = {
-  CLP: { n:"Peso chileno",      s:"$",   dec:0 },
-  USD: { n:"Dólar",             s:"US$", dec:2 },
-  EUR: { n:"Euro",              s:"€",   dec:2 },
-  BRL: { n:"Real brasileño",    s:"R$",  dec:2 },
-  UF:  { n:"UF",                s:"UF",  dec:2 },
-  ARS: { n:"Peso argentino",    s:"AR$", dec:0 }
-};
-var ORDEN_MON = ["CLP","USD","EUR","BRL","UF","ARS"];
-function monedasActivas(){
-  var l = (estado.monedas || ["CLP"]).filter(function(c){ return MONEDAS[c]; });
-  if (l.indexOf("CLP") < 0) l = ["CLP"].concat(l);
-  return ORDEN_MON.filter(function(c){ return l.indexOf(c) >= 0; });
+var MON_TABLA = "AED|Dírham de los Emiratos Árabes Unidos|AED|2|Emiratos Árabes Unidos, Dubái;AFN|Afgani afgano|AFN|0|Afganistán;ALL|Lek albanés|ALL|0|Albania;AMD|Dram armenio|AMD|2|Armenia;ANG|Florín antillano|ANG|2|Curazao, Sint Maarten;AOA|Kuanza angoleño|AOA|2|Angola;ARS|Peso argentino|AR$|0|Argentina;AUD|Dólar australiano|AU$|2|Australia;AWG|Florín arubeño|AWG|2|Aruba;AZN|Manat azerbaiyano|AZN|2|Azerbaiyán;BAM|Marco convertible de Bosnia y Herzegovina|BAM|2|Bosnia y Herzegovina;BBD|Dólar barbadense|BBD|2|Barbados;BDT|Taka bangladesí|BDT|2|Bangladés;BGN|Leva búlgara|BGN|2|Bulgaria;BHD|Dinar bareiní|BHD|3|Baréin;BIF|Franco burundés|BIF|0|Burundi;BMD|Dólar bermudeño|BMD|2|Bermudas;BND|Dólar bruneano|BND|2|Brunéi;BOB|Boliviano|Bs|2|Bolivia;BRL|Real brasileño|R$|2|Brasil;BSD|Dólar bahameño|BSD|2|Bahamas;BTN|Gultrum butanés|BTN|2|Bután;BWP|Pula botsuano|BWP|2|Botsuana;BYN|Rublo bielorruso|BYN|2|Bielorrusia;BZD|Dólar beliceño|BZD|2|Belice;CAD|Dólar canadiense|CA$|2|Canadá;CDF|Franco congoleño|CDF|2|Congo;CHF|Franco suizo|CHF|2|Suiza, Liechtenstein;CLP|Peso chileno|$|0|Chile;CNY|Yuan|CN¥|2|China;COP|Peso colombiano|CO$|0|Colombia;CRC|Colón costarricense|CRC|2|Costa Rica;CUP|Peso cubano|CUP|2|Cuba;CVE|Escudo de Cabo Verde|CVE|2|Cabo Verde;CZK|Corona checa|CZK|2|Chequia, República Checa;DJF|Franco yibutiano|DJF|0|Yibuti;DKK|Corona danesa|DKK|2|Dinamarca;DOP|Peso dominicano|DOP|2|República Dominicana;DZD|Dinar argelino|DZD|2|Argelia;EGP|Libra egipcia|EGP|2|Egipto;ERN|Nakfa eritreo|ERN|2|Eritrea;ETB|Bir etíope|ETB|2|Etiopía;EUR|Euro|€|2|España, Alemania, Francia, Italia, Portugal, Países Bajos, Irlanda, Grecia, Bélgica, Austria;FJD|Dólar fiyiano|FJD|2|Fiyi;FKP|Libra malvinense|FKP|2|Islas Malvinas;GBP|Libra esterlina|£|2|Reino Unido, Inglaterra, Escocia;GEL|Lari georgiano|GEL|2|Georgia;GHS|Cedi ghanés|GHS|2|Ghana;GIP|Libra gibraltareña|GIP|2|Gibraltar;GMD|Dalasi gambiano|GMD|2|Gambia;GNF|Franco guineano|GNF|0|Guinea;GTQ|Quetzal guatemalteco|GTQ|2|Guatemala;GYD|Dólar guyanés|GYD|2|Guyana;HKD|Dólar hongkonés|HKD|2|Hong Kong;HNL|Lempira hondureño|HNL|2|Honduras;HRK|Kuna croata|HRK|2|Croacia;HTG|Gurde haitiano|HTG|2|Haití;HUF|Forinto húngaro|HUF|0|Hungría;IDR|Rupia indonesia|IDR|0|Indonesia, Bali;ILS|Nuevo séquel israelí|ILS|2|Israel;INR|Rupia india|INR|2|India;IQD|Dinar iraquí|IQD|0|Irak;IRR|Rial iraní|IRR|0|Irán;ISK|Corona islandesa|ISK|0|Islandia;JMD|Dólar jamaicano|JMD|2|Jamaica;JOD|Dinar jordano|JOD|3|Jordania;JPY|Yen|¥|0|Japón;KES|Chelín keniano|KES|2|Kenia;KGS|Som kirguís|KGS|2|Kirguistán;KHR|Riel camboyano|KHR|2|Camboya;KMF|Franco comorense|KMF|0|Comoras;KPW|Won norcoreano|KPW|0|Corea del Norte;KRW|Won surcoreano|₩|0|Corea del Sur;KWD|Dinar kuwaití|KWD|3|Kuwait;KYD|Dólar de las Islas Caimán|KYD|2|Islas Caimán;KZT|Tengue kazajo|KZT|2|Kazajistán;LAK|Kip laosiano|LAK|0|Laos;LBP|Libra libanesa|LBP|0|Líbano;LKR|Rupia esrilanquesa|LKR|2|Sri Lanka;LRD|Dólar liberiano|LRD|2|Liberia;LSL|Loti lesotense|LSL|2|Lesoto;LYD|Dinar libio|LYD|3|Libia;MAD|Dírham marroquí|MAD|2|Marruecos;MDL|Leu moldavo|MDL|2|Moldavia;MGA|Ariari malgache|MGA|0|Madagascar;MKD|Dinar macedonio|MKD|2|Macedonia del Norte;MMK|Kiat de Myanmar|MMK|0|Birmania, Myanmar;MNT|Tugrik mongol|MNT|2|Mongolia;MOP|Pataca macaense|MOP|2|Macao;MRU|Uguiya mauritano|MRU|2|Mauritania;MUR|Rupia mauriciana|MUR|2|Mauricio;MVR|Rufiya maldiva|MVR|2|Maldivas;MWK|Kuacha malauí|MWK|2|Malaui;MXN|Peso mexicano|MX$|2|México;MYR|Ringit malasio|MYR|2|Malasia;MZN|Metical mozambiqueño|MZN|2|Mozambique;NAD|Dólar namibio|NAD|2|Namibia;NGN|Naira nigeriano|NGN|2|Nigeria;NIO|Córdoba oro|NIO|2|Nicaragua;NOK|Corona noruega|NOK|2|Noruega;NPR|Rupia nepalí|NPR|2|Nepal;NZD|Dólar neozelandés|NZ$|2|Nueva Zelanda;OMR|Rial omaní|OMR|3|Omán;PAB|Balboa panameño|PAB|2|Panamá;PEN|Sol peruano|S/|2|Perú;PGK|Kina papú|PGK|2|Papúa Nueva Guinea;PHP|Peso filipino|PHP|2|Filipinas;PKR|Rupia pakistaní|PKR|0|Pakistán;PLN|Esloti polaco|PLN|2|Polonia;PYG|Guaraní|₲|0|Paraguay;QAR|Rial catarí|QAR|2|Catar;RON|Leu rumano|RON|2|Rumania;RSD|Dinar serbio|RSD|2|Serbia;RUB|Rublo ruso|RUB|2|Rusia;RWF|Franco ruandés|RWF|0|Ruanda;SAR|Rial saudí|SAR|2|Arabia Saudita;SBD|Dólar salomonense|SBD|2|Islas Salomón;SCR|Rupia seychellense|SCR|2|Seychelles;SDG|Libra sudanesa|SDG|2|Sudán;SEK|Corona sueca|SEK|2|Suecia;SGD|Dólar singapurense|SGD|2|Singapur;SHP|Libra de Santa Elena|SHP|2|Santa Elena;SLE|Leona sierraleonesa|SLE|2|Sierra Leona;SOS|Chelín somalí|SOS|0|Somalia;SRD|Dólar surinamés|SRD|2|Surinam;SSP|Libra sursudanesa|SSP|2|Sudán del Sur;STN|Dobra santotomense|STN|2|Santo Tomé y Príncipe;SYP|Libra siria|SYP|0|Siria;SZL|Lilangeni esuatiní|SZL|2|Esuatini;THB|Bat tailandés|THB|2|Tailandia;TJS|Somoni tayiko|TJS|2|Tayikistán;TMT|Manat turcomano|TMT|2|Turkmenistán;TND|Dinar tunecino|TND|3|Túnez;TOP|Paanga tongano|TOP|2|Tonga;TRY|Lira turca|TRY|2|Turquía;TTD|Dólar de Trinidad y Tobago|TTD|2|Trinidad y Tobago;TWD|Nuevo dólar taiwanés|TWD|2|Taiwán;TZS|Chelín tanzano|TZS|2|Tanzania;UAH|Grivna ucraniana|UAH|2|Ucrania;UGX|Chelín ugandés|UGX|0|Uganda;USD|Dólar|US$|2|Estados Unidos, Ecuador, El Salvador, Panamá;UYU|Peso uruguayo|UY$|2|Uruguay;UZS|Sum uzbeko|UZS|2|Uzbekistán;VES|Bolívar venezolano|VES|2|Venezuela;VND|Dong vietnamita|VND|0|Vietnam;VUV|Vatu vanuatense|VUV|0|Vanuatu;WST|Tala samoano|WST|2|Samoa;XAF|Franco CFA de África Central|XAF|0|Camerún, Gabón, Chad;XCD|Dólar del Caribe Oriental|XCD|2|Antigua, Granada, Santa Lucía;XOF|Franco CFA de África Occidental|XOF|0|Senegal, Costa de Marfil, Malí;XPF|Franco CFP|XPF|0|Polinesia Francesa, Tahití, Nueva Caledonia;YER|Rial yemení|YER|0|Yemen;ZAR|Rand sudafricano|ZAR|2|Sudáfrica;ZMW|Kuacha zambiano|ZMW|2|Zambia;ZWL|Dólar zimbabuense|ZWL|2|Zimbabue";
+var MONEDAS = {};
+(function(){
+  MON_TABLA.split(";").forEach(function(f){
+    var p = f.split("|");
+    MONEDAS[p[0]] = { n:p[1], s:p[2], dec:+p[3], p:p[4] || "" };
+  });
+  MONEDAS.UF = { n:"Unidad de Fomento", s:"UF", dec:2, p:"Chile" };
+})();
+/* las que un chileno usa sin pensarlo, para que aparezcan arriba sin buscar */
+var MON_SUGERIDAS = ["USD","EUR","UF","ARS","PEN","BRL","GBP","MXN","COP","UYU","BOB","PYG"];
+
+/* todas las monedas que aparecen en tus datos: aunque las saques de favoritas,
+   sus gastos antiguos tienen que seguir mostrándose bien */
+function monedasUsadas(){
+  var vistas = {};
+  Object.keys(estado.meses || {}).forEach(function(m){
+    (estado.meses[m] || []).forEach(function(g){ if (g.mon && MONEDAS[g.mon]) vistas[g.mon] = 1; });
+  });
+  (estado.cuentas || []).forEach(function(c){ if (c.mon && MONEDAS[c.mon]) vistas[c.mon] = 1; });
+  (estado.recurrentes || []).forEach(function(r){ if (r.mon && MONEDAS[r.mon]) vistas[r.mon] = 1; });
+  return Object.keys(vistas);
+}
+/* las de arriba del selector: pesos, las que ya usaste y las típicas */
+function monedasFrecuentes(){
+  var out = [], meter = function(c){ if (MONEDAS[c] && out.indexOf(c) < 0) out.push(c); };
+  meter("CLP");
+  (estado.monedas || []).forEach(meter);
+  monedasUsadas().forEach(meter);
+  MON_SUGERIDAS.forEach(meter);
+  return out;
+}
+function recordarMoneda(c){
+  if (!c || c === "CLP" || !MONEDAS[c]) return;
+  var l = (estado.monedas || []).filter(function(x){ return x !== c; });
+  l.unshift(c);
+  estado.monedas = ["CLP"].concat(l.filter(function(x){ return x !== "CLP"; })).slice(0, 14);
+}
+/* para buscar sin pelearse con las tildes: "peru" encuentra Perú */
+function plano(t){
+  return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 /* el valor de un peso: cuántos pesos vale una unidad de esa moneda */
 function tasaDe(cod, fecha){
@@ -2118,11 +2215,30 @@ function podarTasas(){
   var dias = Object.keys(estado.tasas || {}).sort();
   while (dias.length > 90) delete estado.tasas[dias.shift()];
 }
-/* UF, dólar y euro salen de mindicador.cl; real y peso argentino, del cruce con el dólar */
-function cargarTasas(fecha){
+/* La tabla cruda del d\u00eda, solo en memoria. Con el d\u00f3lar en pesos y la tabla
+   del d\u00f3lar contra todo lo dem\u00e1s se cotiza cualquier moneda al instante, sin
+   tener que guardar 150 valores por d\u00eda en tus datos. */
+var tasasHoy = null;
+
+/* solo se guardan las monedas que realmente te importan: las que usaste,
+   las que tienes en frecuentes y la que acabas de elegir */
+function monedasAGuardar(extra){
+  var l = monedasUsadas().concat(estado.monedas || []).concat(["USD","EUR","UF"]);
+  if (extra) l.push(extra);
+  var v = {};
+  return l.filter(function(c){
+    if (!MONEDAS[c] || c === "CLP" || v[c]) return false;
+    v[c] = 1; return true;
+  });
+}
+/* UF, d\u00f3lar y euro salen de mindicador.cl; el resto, del cruce con el d\u00f3lar */
+function cargarTasas(fecha, extra){
   fecha = fecha || hoyISO();
   estado.tasas = estado.tasas || {};
-  if (estado.tasas[fecha] && estado.tasas[fecha].USD) return Promise.resolve(estado.tasas[fecha]);
+  var quiero = monedasAGuardar(extra);
+  var ya = estado.tasas[fecha] || {};
+  var falta = quiero.filter(function(c){ return !ya[c]; });
+  if (ya.USD && !falta.length && (tasasHoy || fecha !== hoyISO())) return Promise.resolve(ya);
   var esHoy = fecha === hoyISO();
   var urlM = esHoy ? "https://mindicador.cl/api" : "https://mindicador.cl/api/" + fechaCL(fecha);
   return fetchJSON(urlM)
@@ -2139,8 +2255,11 @@ function cargarTasas(fecha){
           var usd = t.USD;
           if (usd){
             if (!t.EUR && r.EUR) t.EUR = usd / r.EUR;
-            if (r.BRL) t.BRL = usd / r.BRL;
-            if (r.ARS) t.ARS = usd / r.ARS;
+            tasasHoy = { fecha: fecha, usd: usd, uf: t.UF || tasaDe("UF", fecha), rates: r };
+            quiero.forEach(function(c){
+              if (c === "UF" || t[c] || !r[c]) return;
+              t[c] = usd / r[c];
+            });
           }
         }
         return t;
@@ -2148,14 +2267,24 @@ function cargarTasas(fecha){
     })
     .then(function(t){
       if (!t || !Object.keys(t).length) return null;
-      /* lo que falte se completa con lo último que tengamos guardado */
-      ORDEN_MON.forEach(function(c){ if (c !== "CLP" && !t[c]){ var v = tasaDe(c, fecha); if (v) t[c] = v; } });
-      estado.tasas[fecha] = t;
+      /* lo que falte se completa con lo \u00faltimo que tengamos guardado */
+      quiero.forEach(function(c){ if (!t[c]){ var v = tasaDe(c, fecha); if (v) t[c] = v; } });
+      estado.tasas[fecha] = Object.assign({}, ya, t);
       podarTasas();
       guardarCache();
-      return t;
+      return estado.tasas[fecha];
     })
     .catch(function(){ return null; });
+}
+/* cu\u00e1nto vale hoy una unidad, mirando primero lo guardado y si no la tabla cruda */
+function cotizar(cod){
+  if (!cod || cod === "CLP") return 1;
+  var g = tasaDe(cod, hoyISO());
+  if (g) return g;
+  if (!tasasHoy) return 0;
+  if (cod === "UF") return tasasHoy.uf || 0;
+  var r = tasasHoy.rates[cod];
+  return r ? tasasHoy.usd / r : 0;
 }
 function limitarDigitos(s){ return soloDigitos(s).slice(0, MAX_DIG); }
 function esc(t){ var d=document.createElement("div"); d.textContent = t==null?"":t; return d.innerHTML; }
@@ -4492,29 +4621,30 @@ function selectorMoneda(ids){
         + '<small>' + textoTasa(st.mon, t) + "</small>";
   }
   function pintar(){
-    var act = monedasActivas(), solo = act.length <= 1;
-    if (act.indexOf(st.mon) < 0) st.mon = "CLP";
-    var m = MONEDAS[st.mon];
-    $(ids.btn).className = "sig monbtn" + (solo ? " solo" : "");
-    $(ids.btn).innerHTML = m.s + (solo ? "" : '<span class="cod">' + st.mon + " \u25BE</span>");
+    if (!MONEDAS[st.mon]) st.mon = "CLP";
+    var m = MONEDAS[st.mon], pesos = st.mon === "CLP";
+    $(ids.btn).className = "sig monbtn" + (pesos ? " solo" : "");
+    $(ids.btn).innerHTML = (m.s.length > 3 ? st.mon : m.s)
+      + (pesos ? "" : '<span class="cod">' + st.mon + " \u25BE</span>");
     $(ids.input).setAttribute("inputmode", dec() ? "decimal" : "numeric");
-    if (solo) $(ids.ops).hidden = true;
-    $(ids.ops).innerHTML = act.map(function(c){
-      return '<button type="button" data-mon="' + c + '" aria-pressed="' + (c === st.mon) + '">'
-        + MONEDAS[c].s + " " + c + "</button>";
-    }).join("");
+    $(ids.ops).hidden = false;
+    $(ids.ops).innerHTML = enlaceMoneda(st.mon);
     eq();
   }
-  $(ids.btn).addEventListener("click", function(){
-    if (monedasActivas().length <= 1) return;
-    $(ids.ops).hidden = !$(ids.ops).hidden;
-  });
+  function elegida(c, soloValores){
+    if (!soloValores){
+      var v = leer();
+      st.mon = c;
+      $(ids.input).value = fmt(v);
+    }
+    pintar();
+    if (ids.alCambiar) ids.alCambiar();
+  }
+  function abrir(){ abrirMonedas(st.mon, elegida); }
+  $(ids.btn).addEventListener("click", abrir);
   $(ids.ops).addEventListener("click", function(e){
-    var b = e.target.closest("[data-mon]"); if (!b) return;
-    var v = leer(); st.mon = b.dataset.mon;
-    $(ids.input).value = fmt(v);
-    $(ids.ops).hidden = true; pintar();
-    cargarTasas(fechaVal()).then(eq);
+    if (e.target.closest("[data-clp]")) return elegida("CLP");
+    if (e.target.closest(".mon-link")) abrir();
   });
   $(ids.input).addEventListener("input", function(){
     if (!dec()){
@@ -4528,7 +4658,7 @@ function selectorMoneda(ids){
     if (ids.alCambiar) ids.alCambiar();
   });
   return {
-    poner: function(mon, val){ st.mon = (mon && MONEDAS[mon]) ? mon : "CLP"; $(ids.input).value = fmt(val || 0); $(ids.ops).hidden = true; pintar(); },
+    poner: function(mon, val){ st.mon = (mon && MONEDAS[mon]) ? mon : "CLP"; $(ids.input).value = fmt(val || 0); pintar(); },
     mon: function(){ return st.mon; },
     bruto: leer,
     tasa: function(){ return tasaDe(st.mon, fechaVal()); },
@@ -4550,18 +4680,25 @@ function formatearMonto(v){
   if (!v) return "";
   return decSel() ? (Math.round(v * 100) / 100).toFixed(2) : nf.format(Math.round(v));
 }
+/* el enlace que abre el buscador; es la puerta visible a las otras monedas */
+var ICO_MONEDA = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/>'
+  + '<path d="M2.8 10h14.4M10 2.8c2 2.3 2 11.9 0 14.4M10 2.8c-2 2.3-2 11.9 0 14.4"/></svg>';
+function enlaceMoneda(mon){
+  if (mon === "CLP") return '<button type="button" class="mon-link">' + ICO_MONEDA + 'Ingresar en otra moneda</button>';
+  /* con otra moneda puesta, volver a pesos tiene que ser un solo toque */
+  return '<button type="button" class="mon-link">' + ICO_MONEDA + 'Cambiar de moneda</button>'
+    + '<span class="mon-sep">\u00b7</span>'
+    + '<button type="button" class="mon-link apagado" data-clp="1">Volver a pesos</button>';
+}
 function pintarMoneda(){
-  var act = monedasActivas(), solo = act.length <= 1;
-  if (act.indexOf(monedaSel) < 0) monedaSel = "CLP";
-  var m = MONEDAS[monedaSel];
-  $("monBtn").className = "sig monbtn" + (solo ? " solo" : "");
-  $("monBtn").innerHTML = m.s + (solo ? "" : '<span class="cod">' + monedaSel + ' \u25BE</span>');
+  if (!MONEDAS[monedaSel]) monedaSel = "CLP";
+  var m = MONEDAS[monedaSel], pesos = monedaSel === "CLP";
+  $("monBtn").className = "sig monbtn" + (pesos ? " solo" : "");
+  $("monBtn").innerHTML = (m.s.length > 3 ? monedaSel : m.s)
+    + (pesos ? "" : '<span class="cod">' + monedaSel + ' \u25BE</span>');
   $("monto").setAttribute("inputmode", decSel() ? "decimal" : "numeric");
-  if (solo){ $("monOps").hidden = true; $("monBtn").setAttribute("aria-expanded","false"); }
-  $("monOps").innerHTML = act.map(function(c){
-    return '<button type="button" data-mon="' + c + '" aria-pressed="' + (c === monedaSel) + '">'
-      + MONEDAS[c].s + " " + c + '</button>';
-  }).join("");
+  $("monOps").hidden = false;
+  $("monOps").innerHTML = enlaceMoneda(monedaSel);
   pintarEquivalencia();
 }
 function pintarEquivalencia(){
@@ -4586,17 +4723,15 @@ function ponerMoneda(c){
   pintarMoneda();
   cargarTasas($("fecha").value || hoyISO()).then(function(){ pintarEquivalencia(); });
 }
-$("monBtn").addEventListener("click", function(){
-  if (monedasActivas().length <= 1) return;
-  var ab = $("monOps").hidden;
-  $("monOps").hidden = !ab;
-  this.setAttribute("aria-expanded", ab ? "true" : "false");
-});
+function abrirMonedasGasto(){
+  abrirMonedas(monedaSel, function(c, soloValores){
+    if (soloValores) pintarEquivalencia(); else ponerMoneda(c);
+  });
+}
+$("monBtn").addEventListener("click", abrirMonedasGasto);
 $("monOps").addEventListener("click", function(e){
-  var b = e.target.closest("[data-mon]"); if (!b) return;
-  ponerMoneda(b.dataset.mon);
-  $("monOps").hidden = true;
-  $("monBtn").setAttribute("aria-expanded","false");
+  if (e.target.closest("[data-clp]")) return ponerMoneda("CLP");
+  if (e.target.closest(".mon-link")) abrirMonedasGasto();
 });
 $("fecha").addEventListener("change", function(){
   if (monedaSel === "CLP") return;
@@ -4763,6 +4898,112 @@ $("fab").addEventListener("click", function(){ salirDe(function(){ cerrarWins(tr
 $("cerrarHoja").addEventListener("click", cerrarHoja);
 
 /* ventanas donde el + no corresponde: tienen su propio botón de guardar */
+/* ============================================================
+   Elegir moneda
+   155 monedas no caben en una lista. Por eso arranca mostrando
+   solo las tuyas y las que un chileno usa, y el resto aparece
+   recién al escribir \u2014 por nombre, por c\u00f3digo o por pa\u00eds.
+   Va en su propia capa: se abre encima del formulario de cuentas
+   o de pagos recurrentes sin cerrarlo.
+   ============================================================ */
+var monCB = null, monActual = "CLP";
+
+function valorMon(c){
+  if (c === "CLP") return '<span class="mon-val"><small>tu moneda</small></span>';
+  var t = cotizar(c);
+  if (!t) return '<span class="mon-val"><small>sin valor a\u00fan</small></span>';
+  if (t >= 1) return '<span class="mon-val">' + plata(t) + '<small>por 1 ' + esc(c) + '</small></span>';
+  return '<span class="mon-val">' + plata(t * 1000) + '<small>por 1.000 ' + esc(c) + '</small></span>';
+}
+function filaMoneda(c){
+  var m = MONEDAS[c];
+  return '<button type="button" class="mon-fila" data-mon="' + c + '" aria-pressed="' + (c === monActual) + '">'
+    + '<span class="mon-sig">' + esc(m.s.length > 3 ? c : m.s) + '</span>'
+    + '<span class="mon-q"><b>' + esc(m.n) + '</b><span>' + esc(c + (m.p ? " \u00b7 " + m.p : "")) + '</span></span>'
+    + valorMon(c) + '</button>';
+}
+/* ordena por qu\u00e9 tan directo fue el acierto: el c\u00f3digo primero, despu\u00e9s el
+   nombre y al final el pa\u00eds, as\u00ed "peru" deja el sol peruano arriba */
+function buscarMonedas(q){
+  var t = plano(q), res = [];
+  if (!t) return res;
+  Object.keys(MONEDAS).forEach(function(c){
+    var m = MONEDAS[c], cod = plano(c), nom = plano(m.n), pais = plano(m.p), r = -1;
+    if (cod === t) r = 0;
+    else if (cod.indexOf(t) === 0) r = 1;
+    else if (nom.indexOf(t) === 0) r = 2;
+    else if ((" " + pais).indexOf(" " + t) >= 0) r = 3;
+    else if (nom.indexOf(t) >= 0) r = 4;
+    else if (pais.indexOf(t) >= 0) r = 5;
+    if (r >= 0) res.push({ c: c, r: r, n: m.n });
+  });
+  /* a igualdad de acierto mandan las tuyas y las t\u00edpicas: buscando "libra"
+     la esterlina tiene que salir antes que la de Santa Elena */
+  var cerca = monedasFrecuentes();
+  return res.sort(function(a, b){
+    if (a.r !== b.r) return a.r - b.r;
+    var ia = cerca.indexOf(a.c), ib = cerca.indexOf(b.c);
+    if (ia < 0) ia = 99; if (ib < 0) ib = 99;
+    if (ia !== ib) return ia - ib;
+    return a.n < b.n ? -1 : 1;
+  }).map(function(x){ return x.c; });
+}
+function pintarMonedasWin(){
+  var q = $("monBuscar").value.trim();
+  $("monLimpiar").hidden = !q;
+  var cont = $("monRes");
+  if (!q){
+    var frec = monedasFrecuentes();
+    cont.innerHTML = '<div class="mon-grupo">Tuyas y las de siempre</div>'
+      + frec.map(filaMoneda).join("")
+      + '<div class="mon-nada">Hay ' + (Object.keys(MONEDAS).length - frec.length)
+      + ' monedas m\u00e1s. Escribe arriba el nombre, el c\u00f3digo o el pa\u00eds \u2014 "jap\u00f3n" te lleva al yen.</div>';
+    return;
+  }
+  var res = buscarMonedas(q);
+  if (!res.length){
+    cont.innerHTML = '<div class="mon-nada">Nada con \u201c' + esc(q) + '\u201d.<br>'
+      + 'Prueba con el pa\u00eds (<b>per\u00fa</b>), el c\u00f3digo (<b>pen</b>) o el nombre (<b>sol</b>).</div>';
+    return;
+  }
+  cont.innerHTML = '<div class="mon-grupo">' + res.length
+    + (res.length === 1 ? " resultado" : " resultados") + '</div>'
+    + res.slice(0, 40).map(filaMoneda).join("")
+    + (res.length > 40 ? '<div class="mon-nada">Hay ' + (res.length - 40) + ' m\u00e1s. Afina la b\u00fasqueda.</div>' : "");
+}
+function abrirMonedas(actual, cb){
+  monCB = cb; monActual = actual || "CLP";
+  $("monBuscar").value = "";                 /* sin foco: el teclado no se abre solo */
+  pintarMonedasWin();
+  var w = $("winMon");
+  w.hidden = false;
+  document.body.classList.add("mon-abierta");
+  requestAnimationFrame(function(){ w.classList.add("on"); });
+  /* los valores se refrescan al abrir: ya no hay que pasar por Ajustes */
+  cargarTasas().then(function(){ if (!$("winMon").hidden) pintarMonedasWin(); });
+}
+function cerrarMonedas(){
+  var w = $("winMon");
+  w.classList.remove("on");
+  if (lento) w.hidden = true;
+  else setTimeout(function(){ if (!w.classList.contains("on")) w.hidden = true; }, 180);
+  document.body.classList.remove("mon-abierta");
+  monCB = null;
+}
+$("cerrarMon").addEventListener("click", cerrarMonedas);
+$("monLimpiar").addEventListener("click", function(){
+  $("monBuscar").value = ""; pintarMonedasWin(); $("monBuscar").focus();
+});
+$("monBuscar").addEventListener("input", pintarMonedasWin);
+$("monRes").addEventListener("click", function(e){
+  var b = e.target.closest("[data-mon]"); if (!b) return;
+  var c = b.dataset.mon, cb = monCB;
+  recordarMoneda(c);
+  cerrarMonedas();
+  if (cb) cb(c);
+  cargarTasas(null, c).then(function(){ if (cb) cb(c); guardarCache(); });
+});
+
 var SIN_FAB = ["winCx", "winRec", "winPresu", "winLogos"];
 function actualizarFab(){
   $("fab").classList.toggle("off", SIN_FAB.indexOf(winAbierta) >= 0);
@@ -4872,6 +5113,7 @@ $("backdrop").addEventListener("click", function(){
 document.addEventListener("keydown", function(e){
   if (e.key !== "Escape") return;
   if (confOk) cerrarConfirm(false);
+  else if (!$("winMon").hidden) cerrarMonedas();
   else if (!$("winPresu").hidden || !$("winCfg").hidden || !$("winInstalar").hidden || !$("winCal").hidden || !$("winLogos").hidden || !$("winRec").hidden
            || !$("winCatMovs").hidden || !$("winCx").hidden) salirDe(function(){ cmCat = ""; cerrarWins(); });
   else if (document.body.classList.contains("hoja-abierta")) cerrarHoja();
@@ -5402,9 +5644,13 @@ function pasosTour(){
       d:(m ? "Siempre abajo al medio." : "Siempre a la izquierda.") },
     { abre:"hoja", form:{monto:"8900"}, sel:"#monto", cap:"Anotar", t:"El monto",
       d:"Escribes <b>8900</b> y queda <b>$8.900</b>." },
-    { abre:"hoja", form:{monto:"8900"}, sel:"#monBtn", cap:"Anotar", t:"Otras monedas",
+    { abre:"hoja", form:{monto:"8900"}, sel:"#monOps", cap:"Anotar", t:"Otras monedas",
       d: tiles([["USD","$950"], ["UF","$39.400"], ["EUR","$1.030"]])
-       + "Tocas el <b>$</b>. Se guarda convertido a pesos con el valor del d\u00eda." },
+       + "<b>Ingresar en otra moneda</b> abre el buscador. Arriba salen las tuyas; para el resto "
+       + "escribes el nombre, el c\u00f3digo o el <b>pa\u00eds</b> \u2014 \u201cper\u00fa\u201d te lleva al sol." },
+    { abre:"hoja", form:{monto:"8900"}, sel:"#monEq", cap:"Anotar", t:"Se guarda en pesos",
+      d:"Los valores se actualizan solos cada vez que abres el buscador, as\u00ed que no tienes que ir a "
+       + "Ajustes. El gasto queda convertido con el valor del d\u00eda, y recuerda en qu\u00e9 moneda lo anotaste." },
     { abre:"hoja", form:{monto:"8900", cat:"Comida"}, sel:"#catBtn", cap:"Anotar", t:"La categor\u00eda",
       d:"Obligatoria. De la lista, o creas una ah\u00ed mismo." },
     { abre:"hoja", form:{monto:"8900", cat:"Comida", nota:"Almuerzo campus"}, sel:"#nota",
@@ -5774,29 +6020,32 @@ function notaNotif(){
   else if (estado.notif && Notification.permission === "granted") t = "Activas. Si la app está cerrada, el aviso llega al abrirla.";
   $("cfgNota").textContent = t;
 }
+var ICO_X = '<svg viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
 function pintarMonedasCfg(){
-  var act = monedasActivas();
-  $("monLista").innerHTML = ORDEN_MON.map(function(c){
-    var m = MONEDAS[c], fija = c === "CLP";
-    return '<label class="check"><input type="checkbox" data-moncfg="' + c + '"'
-      + (act.indexOf(c) >= 0 ? " checked" : "") + (fija ? " disabled" : "") + '>'
-      + '<span>' + m.s + " " + c + ' <small style="color:var(--faint)">' + esc(m.n)
-      + (fija ? " \u00B7 siempre activo" : "") + "</small></span></label>";
+  var frec = monedasFrecuentes(), usadas = monedasUsadas();
+  if ($("monCuantas")) $("monCuantas").textContent = frec.length + " a mano";
+  $("monLista").innerHTML = frec.map(function(c){
+    var m = MONEDAS[c], fija = c === "CLP", enUso = usadas.indexOf(c) >= 0;
+    var quitable = !fija && !enUso && (estado.monedas || []).indexOf(c) >= 0;
+    return '<div class="mon-fila" style="cursor:default">'
+      + '<span class="mon-sig">' + esc(m.s.length > 3 ? c : m.s) + '</span>'
+      + '<span class="mon-q"><b>' + esc(m.n) + '</b><span>' + esc(c)
+      + (enUso && !fija ? " \u00b7 la tienes en gastos" : "") + '</span></span>'
+      + valorMon(c)
+      + (quitable ? '<button class="icon-btn" data-quitamon="' + c + '" aria-label="Quitar de frecuentes">' + ICO_X + '</button>' : "")
+      + '</div>';
   }).join("");
   var f = fechaTasa();
   $("monEstado").textContent = f
-    ? "Valores al " + fechaLarga(f) + ". UF, dólar y euro vienen de mindicador.cl; el real y el peso argentino, del cruce con el dólar."
+    ? "Valores al " + fechaLarga(f) + ". La UF, el dólar y el euro vienen de mindicador.cl; el resto, del cruce con el dólar. Se actualizan solos cada vez que abres el buscador al anotar."
     : "Todavía no he podido traer los valores. Necesitas internet una vez.";
 }
-$("monLista").addEventListener("change", function(e){
-  var b = e.target.closest("[data-moncfg]"); if (!b) return;
-  var c = b.dataset.moncfg;
-  var l = monedasActivas().filter(function(x){ return x !== c; });
-  if (b.checked) l.push(c);
-  estado.monedas = ORDEN_MON.filter(function(x){ return x === "CLP" || l.indexOf(x) >= 0; });
+$("monLista").addEventListener("click", function(e){
+  var b = e.target.closest("[data-quitamon]"); if (!b) return;
+  var c = b.dataset.quitamon;
+  estado.monedas = (estado.monedas || []).filter(function(x){ return x !== c; });
   guardarCache(true);
   pintarMonedasCfg(); pintarMoneda();
-  if (b.checked && c !== "CLP") cargarTasas().then(function(){ pintarMonedasCfg(); pintarEquivalencia(); });
 });
 $("monActualizar").addEventListener("click", function(){
   var hoy = hoyISO();
@@ -5913,6 +6162,8 @@ $("impCancelar").addEventListener("click", function(){ $("impBox").hidden = true
 function pintarCopias(){
   var cont = $("copiasLista"); if (!cont) return;
   var lista = listarCopias();
+  if ($("copiasCuantas")) $("copiasCuantas").textContent = lista.length
+    ? lista.length + (lista.length === 1 ? " copia" : " copias") : "";
   if (!lista.length){
     cont.innerHTML = '<div class="nota" style="margin-top:0">La app guarda una copia aquí cada día y antes de cualquier '
       + 'cambio grande. Todavía no hay ninguna.</div>';
@@ -6395,7 +6646,7 @@ function arrancarApp(){
   var cambio = normColores();
   congelarTopes();
   sincronizarCuentas();
-  if (monedasActivas().length > 1) cargarTasas().then(function(){ pintarMoneda(); });
+  if (monedasUsadas().length || (estado.monedas || []).length > 1) cargarTasas().then(function(){ pintarMoneda(); });
   generarRecurrentes();
   limpiarForm();
   pintar();
