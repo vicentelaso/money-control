@@ -3892,6 +3892,10 @@ function cxIr(v, titulo){
 /* la flecha de arriba retrocede un paso, y en la lista cierra la pesta\u00f1a */
 function cxAtras(){
   if (cxVistaAct === "cxDet") return salirDe(cerrarCxDet);
+  /* con un formulario abierto, volver es cerrarlo y quedarse en la lista,
+     no salirse de cuentas entero */
+  if (!$("cxForm").hidden || !$("cxNtForm").hidden)
+    return salirDe(function(){ cerrarCxForm(); cerrarNtForm(); pintarCx(); });
   if (cxVistaAct !== "cxVista") return salirDe(cxInicio);
   salirDe(function(){ cxInicio(); cerrarWins(); });
 }
@@ -5136,15 +5140,28 @@ function algoAbierto(){
   return !!(confOk || tourPaso >= 0 || !$("winMon").hidden || winAbierta
     || document.body.classList.contains("hoja-abierta") || tabActual !== "mes");
 }
+/* El bot\u00f3n de atr\u00e1s no inventa nada: aprieta el mismo \u2039 o \u00d7 que ves en
+   pantalla. As\u00ed, si ese bot\u00f3n retrocede dentro de la ventana en vez de cerrarla
+   \u2014 del detalle de un d\u00eda al calendario, del editor a la lista de categor\u00edas \u2014
+   atr\u00e1s hace exactamente lo mismo, sin tener que repetir esa l\u00f3gica ac\u00e1. */
+function botonVolverDe(cont){
+  var l = cont.querySelectorAll(".volver");
+  for (var i = 0; i < l.length; i++){
+    if (l[i].getClientRects().length) return l[i];     /* el visible de esta subvista */
+  }
+  return null;
+}
 function volverAtras(){
   if (confOk){ cerrarConfirm(false); return true; }
   if (tourPaso >= 0){ cerrarTour(); return true; }
-  if (!$("winMon").hidden){ cerrarMonedas(); return true; }
-  if (!$("winCatMovs").hidden){ cmAtras(); return true; }
-  if (winAbierta){ salirDe(function(){ cmCat = ""; cerrarWins(); }); return true; }
-  if (document.body.classList.contains("hoja-abierta")){
-    salirDe(function(){ cerrarHoja(); }); return true;
+  if (!$("winMon").hidden){ $("cerrarMon").click(); return true; }
+  if (winAbierta){
+    var b = botonVolverDe($(winAbierta));
+    if (b) b.click();
+    else salirDe(function(){ cmCat = ""; cerrarWins(); });
+    return true;
   }
+  if (document.body.classList.contains("hoja-abierta")){ $("cerrarHoja").click(); return true; }
   if (tabActual !== "mes"){
     verTab("mes"); window.scrollTo({ top: 0, behavior: lento ? "auto" : "smooth" });
     return true;
