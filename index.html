@@ -2541,11 +2541,15 @@ function hastaDiaCat(mes, dia, cat){
 /* la referencia: el promedio de los meses completos (de una categoría o de todo).
    Con el mes en curso se compara a la misma altura del mes, que es lo único justo. */
 function refCat(cat, mes, diaHoy){
-  var base = mesesCompletos().filter(function(m){ return m !== mes; });
-  if (!base.length) return null;
-  var suma = base.reduce(function(a, m){ return a + hastaDiaCat(m, diaHoy, cat); }, 0);
-  var ref = suma / base.length;
-  return ref > 0 ? { ref: ref, n: base.length } : null;
+  /* un mes donde a esta altura todav\u00eda no hab\u00edas gastado en esto no promedia:
+     meter ceros hundir\u00eda la referencia y dir\u00eda que vas disparado cuando no */
+  var vals = mesesCompletos()
+    .filter(function(m){ return m !== mes; })
+    .map(function(m){ return hastaDiaCat(m, diaHoy, cat); })
+    .filter(function(v){ return v > 0; });
+  if (!vals.length) return null;
+  var ref = vals.reduce(function(a, v){ return a + v; }, 0) / vals.length;
+  return ref > 0 ? { ref: ref, n: vals.length } : null;
 }
 function flechaDelta(sube){
   return '<svg viewBox="0 0 12 12"><path d="'
@@ -2789,6 +2793,7 @@ function confirmar(o){
     $("winConfirm").hidden = false;
     document.body.classList.add("conf-abierta");
     requestAnimationFrame(function(){ $("winConfirm").classList.add("on"); });
+    atrasLuego();
     setTimeout(function(){ $("confSi").focus(); }, 60);
   });
 }
@@ -2798,6 +2803,7 @@ function cerrarConfirm(v){
   $("winConfirm").classList.remove("on");
   document.body.classList.remove("conf-abierta");
   setTimeout(function(){ $("winConfirm").hidden = true; }, lento ? 0 : 180);
+  atrasLuego();
   r(v);
 }
 $("confSi").addEventListener("click", function(){ cerrarConfirm(true); });
@@ -2955,10 +2961,10 @@ function variableHasta(mes, dia){
 function ritmoMes(mes, diaHoy){
   return diaHoy ? variableHasta(mes, diaHoy) / diaHoy : 0;
 }
-/* La proyección estira el goteo diario a todo el mes y suma los fijos UNA vez,
-   no una por día. Con menos de tres días no hay nada que proyectar todavía. */
+/* La proyecci\u00f3n estira el goteo diario a todo el mes y suma los fijos UNA vez,
+   no una por d\u00eda. El d\u00eda 1 no da para proyectar nada; del 2 en adelante s\u00ed. */
 function proyeccionMes(mes, diaHoy){
-  if (diaHoy < 3) return null;
+  if (diaHoy < 2) return null;
   var rp = repartoMes(mes), r = ritmoMes(mes, diaHoy);
   return { valor: r * diasDelMes(mes) + rp.fijo, ritmo: r, rep: rp };
 }
@@ -3315,7 +3321,7 @@ function pintarCatMovs(){
     chip = chipDelta(total, r.ref, true);
     refBloque = '<div class="cat-ref"><i class="ln"></i>Tu promedio' + (corte ? " al d\u00eda " + corte : "")
       + ': <b>' + plata(r.ref) + '</b> \u00b7 ' + r.n
-      + (r.n === 1 ? " mes completo" : " meses completos") + '</div>'
+      + (r.n === 1 ? " mes con gasto" : " meses con gasto") + '</div>'
       + barrasCat(cmCat, cmMes, r.ref, corte);
   }
 
@@ -4767,11 +4773,13 @@ function limpiarForm(){
   catSel = "";                 /* no se arrastra la categoría del gasto anterior */
   $("monto").value = ""; $("nota").value = ""; $("hint").textContent = "";
   $("fecha").value = hoyISO();
-  monedaSel = "CLP"; $("monOps").hidden = true; pintarMoneda();
+  monedaSel = "CLP"; pintarMoneda();
   $("hojaTitulo").textContent = "Anotar un gasto";
   $("guardar").textContent = "Guardar gasto";
   $("borrarGasto").hidden = true;
-  formOrig = { m:"", nota:"", fecha:$("fecha").value, cat:"", mon:"CLP" };
+  /* leerMonto() de un campo vac\u00edo devuelve 0, no "": si gurda\u00e1ramos "" la hoja
+     reci\u00e9n abierta se ver\u00eda siempre como "con cambios" y preguntaba al salir */
+  formOrig = { m:String(leerMonto()), nota:"", fecha:$("fecha").value, cat:"", mon:"CLP" };
 }
 function cargarForm(id){
   var r = buscarGasto(id); if (!r) return;
@@ -4885,6 +4893,7 @@ function abrirHoja(sinLimpiar){
     return;
   }
   document.body.classList.add("hoja-abierta");   /* sin foco automático: el teclado tapaba todo */
+  atrasLuego();
 }
 function cerrarHoja(){
   var volvia = document.body.classList.contains("hoja-abierta") || editandoId;
@@ -4893,6 +4902,7 @@ function cerrarHoja(){
   limpiarForm();
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   if (volvia) volverDeEdicion(); else volverTras = null;
+  atrasLuego();
 }
 $("fab").addEventListener("click", function(){ salirDe(function(){ cerrarWins(true); limpiarForm(); abrirHoja(); }); });
 $("cerrarHoja").addEventListener("click", cerrarHoja);
@@ -4979,6 +4989,7 @@ function abrirMonedas(actual, cb){
   w.hidden = false;
   document.body.classList.add("mon-abierta");
   requestAnimationFrame(function(){ w.classList.add("on"); });
+  atrasLuego();
   /* los valores se refrescan al abrir: ya no hay que pasar por Ajustes */
   cargarTasas().then(function(){ if (!$("winMon").hidden) pintarMonedasWin(); });
 }
@@ -4989,6 +5000,7 @@ function cerrarMonedas(){
   else setTimeout(function(){ if (!w.classList.contains("on")) w.hidden = true; }, 180);
   document.body.classList.remove("mon-abierta");
   monCB = null;
+  atrasLuego();
 }
 $("cerrarMon").addEventListener("click", cerrarMonedas);
 $("monLimpiar").addEventListener("click", function(){
@@ -5028,6 +5040,7 @@ function abrirWinReal(id){
   winAbierta = id; actualizarFab();
   document.body.classList.add("win-abierta");
   requestAnimationFrame(function(){ w.classList.add("on"); });
+  atrasLuego();
 }
 function cerrarWins(ya){
   ["winPresu","winCfg","winInstalar","winCal","winLogos","winRec","winCatMovs","winCx"].forEach(function(id){
@@ -5038,6 +5051,7 @@ function cerrarWins(ya){
     else setTimeout(function(){ if (!w.classList.contains("on")) w.hidden = true; }, lento ? 0 : 180);
   });
   document.body.classList.remove("win-abierta");
+  atrasLuego();
   winAbierta = ""; actualizarFab();
 }
 /* ¿hay algo a medio editar que se perdería al cambiar de pantalla? */
@@ -5110,17 +5124,59 @@ $("backdrop").addEventListener("click", function(){
   if (confOk){ cerrarConfirm(false); return; }
   cerrarWins(); cerrarHoja();
 });
+/* ============================================================
+   El bot\u00f3n de atr\u00e1s de Android
+   Antes cerraba la app aunque tuvieras algo abierto encima. Ahora
+   va destapando capas de arriba hacia abajo y, cuando ya no queda
+   nada abierto, vuelve a Este mes. Reci\u00e9n ah\u00ed sale de la app.
+   Funciona dejando una entrada de m\u00e1s en el historial mientras hay
+   algo abierto, y sac\u00e1ndola cuando se cierra todo por otro camino.
+   ============================================================ */
+function algoAbierto(){
+  return !!(confOk || tourPaso >= 0 || !$("winMon").hidden || winAbierta
+    || document.body.classList.contains("hoja-abierta") || tabActual !== "mes");
+}
+function volverAtras(){
+  if (confOk){ cerrarConfirm(false); return true; }
+  if (tourPaso >= 0){ cerrarTour(); return true; }
+  if (!$("winMon").hidden){ cerrarMonedas(); return true; }
+  if (!$("winCatMovs").hidden){ cmAtras(); return true; }
+  if (winAbierta){ salirDe(function(){ cmCat = ""; cerrarWins(); }); return true; }
+  if (document.body.classList.contains("hoja-abierta")){
+    salirDe(function(){ cerrarHoja(); }); return true;
+  }
+  if (tabActual !== "mes"){
+    verTab("mes"); window.scrollTo({ top: 0, behavior: lento ? "auto" : "smooth" });
+    return true;
+  }
+  return false;
+}
+var guardaAtras = false, ignorarPop = false;
+function ajustarAtras(){
+  var hay = algoAbierto();
+  if (hay && !guardaAtras){
+    try{ history.pushState({ mc: 1 }, ""); guardaAtras = true; }catch(e){}
+  } else if (!hay && guardaAtras){
+    guardaAtras = false; ignorarPop = true;
+    try{ history.back(); }catch(e){ ignorarPop = false; }
+  }
+}
+function atrasLuego(){ setTimeout(ajustarAtras, 0); }
+window.addEventListener("popstate", function(){
+  if (ignorarPop){ ignorarPop = false; return; }
+  guardaAtras = false;
+  if (volverAtras()) atrasLuego();
+});
 document.addEventListener("keydown", function(e){
   if (e.key !== "Escape") return;
-  if (confOk) cerrarConfirm(false);
-  else if (!$("winMon").hidden) cerrarMonedas();
-  else if (!$("winPresu").hidden || !$("winCfg").hidden || !$("winInstalar").hidden || !$("winCal").hidden || !$("winLogos").hidden || !$("winRec").hidden
-           || !$("winCatMovs").hidden || !$("winCx").hidden) salirDe(function(){ cmCat = ""; cerrarWins(); });
-  else if (document.body.classList.contains("hoja-abierta")) cerrarHoja();
+  if (volverAtras()) atrasLuego();
 });
 
+var tabActual = "mes";
 function verTab(cual){
   var esMes = cual === "mes";
+  tabActual = cual;
+  atrasLuego();
   $("vistaMes").hidden = !esMes;
   $("vistaHist").hidden = esMes;
   $("tabMes").setAttribute("aria-selected", esMes);
@@ -5764,15 +5820,39 @@ function iniciarTour(){
   tourPaso = 0;
   $("tour").hidden = false;
   pintarTour();
+  atrasLuego();
 }
 function cerrarTooltipCal(){}
-function cerrarTour(){
+function cerrarTour(terminado){
   $("tour").hidden = true;
   cerrarWins(true); cerrarHoja();
   edCat = null; $("catEditor").hidden = true; $("catVista").hidden = false;
   salirDemo();
   tourPaso = -1;
   if (!estado.tutorial){ estado.tutorial = true; guardarCache(true); }
+  atrasLuego();
+  if (terminado) pedirPresupuestoInicial();
+}
+
+/* Al terminar el tour la app nunca ped\u00eda un tope: quedaba en blanco hasta que
+   fueras a buscarlo a Categor\u00edas, y medio bloque de "Este mes" no serv\u00eda. */
+function pedirPresupuestoInicial(){
+  if (demo || estado.presupuestoMes) return;
+  if (!estado.presuVisto){ estado.presuVisto = claveMes(hoyISO()); guardarCache(); }
+  setTimeout(function(){
+    if (demo || estado.presupuestoMes) return;
+    confirmar({
+      titulo: "\u00bfCon cu\u00e1nto partimos?",
+      texto: "P\u00f3nle un tope al mes y la app te va diciendo c\u00f3mo vas. Lo cambias cuando quieras.",
+      ok: "Ponerlo ahora", no: "M\u00e1s tarde"
+    }).then(function(si){
+      if (!si) return;
+      cerrarWins(true); cerrarHoja();
+      verTab("mes"); mesActual = claveMes(hoyISO()); pintar();
+      abrirEdicionTope(true, true);
+      $("cardPresu").scrollIntoView({ behavior: lento ? "auto" : "smooth", block: "center" });
+    });
+  }, 450);
 }
 function prepararPaso(p){
   if (p.editar){
@@ -5869,7 +5949,7 @@ function ubicarTour(p){
 $("tourCuerpo").addEventListener("click", function(e){
   var b = e.target.closest("[data-t]"); if (!b) return;
   var a = b.dataset.t;
-  if (a === "no" || a === "fin") return cerrarTour();
+  if (a === "no" || a === "fin") return cerrarTour(a === "fin");
   if (a === "atras"){ tourPaso--; pintarTour(); return; }
   tourPaso++; pintarTour();
 });
