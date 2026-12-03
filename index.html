@@ -438,6 +438,19 @@ sup{font-family:"Inter Tight",system-ui,sans-serif;font-size:.54em;font-weight:6
 .mon-link{background:none;border:none;padding:0;color:var(--azul);font-size:13.5px;font-weight:600;
   display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .mon-link:hover{color:var(--ink)}
+/* un formulario que ocupa su propia ventana se ve como la hoja de anotar:
+   monto grande arriba, campos sueltos y un bot\u00f3n de guardar ancho */
+.hoja-win{background:none;border:none;padding:0 0 32px;margin:0}
+.hoja-win .monto-row{margin-bottom:4px}
+/* el monto en grande, igual que en la hoja de anotar */
+.hoja-win .monto-row input{flex:1;min-width:0;background:none;border:none;padding:2px 0;
+  font-family:"Fraunces",Georgia,serif;font-size:38px;letter-spacing:-.02em;color:var(--ink)}
+.hoja-win .monto-row input:focus{outline:none}
+.hoja-win .monto-row input::placeholder{color:var(--faint);opacity:.45}
+.hoja-win label{display:block;margin:18px 0 8px;font-size:13px;color:var(--muted);font-weight:600}
+.hoja-win .duo label{margin-top:0}
+.hoja-win .save{width:100%;margin-top:24px}
+.hoja-win .form-acc{text-align:center;margin-top:14px}
 .mon-link.apagado{color:var(--faint);font-weight:500}
 .mon-link.apagado:hover{color:var(--muted)}
 .mon-sep{color:var(--line);margin:0 9px;font-size:13px}
@@ -1307,40 +1320,6 @@ body.acceso-on #winInstalar{z-index:100}
     <div id="cxLista"></div>
     <button class="nueva-cat" id="cxNueva"><b>+</b><span id="cxNuevaTxt">Nueva cuenta</span></button>
 
-    <div class="rec-form" id="cxForm" hidden>
-      <label for="cxMonto">Monto</label>
-      <div class="monto-row chico">
-        <button type="button" class="sig monbtn solo" id="cxMonBtn" aria-expanded="false" aria-label="Moneda">$</button>
-        <input id="cxMonto" type="text" inputmode="numeric" placeholder="0" aria-label="Monto">
-      </div>
-      <div class="mon-ops" id="cxMonOps" hidden></div>
-      <div class="mon-eq" id="cxMonEq" hidden></div>
-      <div style="margin-top:14px"><label for="cxCatBtn">Categoría</label>
-        <div class="picker" id="cxCatPick">
-          <button type="button" class="picker-btn" id="cxCatBtn" aria-haspopup="listbox" aria-expanded="false">
-            <span class="picker-val" id="cxCatVal"><span class="ph">Elegir</span></span>
-            <svg class="chev" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg>
-          </button>
-          <div class="picker-panel" id="cxCatPanel" hidden></div>
-        </div></div>
-      <div style="margin-top:14px"><label for="cxEnteBtn" id="cxEnteLbl">Quién</label>
-        <div class="picker" id="cxEntePick">
-          <button type="button" class="picker-btn" id="cxEnteBtn" aria-haspopup="listbox" aria-expanded="false">
-            <span class="picker-val" id="cxEnteVal"><span class="ph">Elegir</span></span>
-            <svg class="chev" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg>
-          </button>
-          <div class="picker-panel" id="cxEntePanel" hidden></div>
-        </div></div>
-      <div class="duo" style="margin-top:14px">
-        <div><label for="cxNota">Detalle</label><input class="inp" id="cxNota" type="text" maxlength="50" placeholder="Opcional"></div>
-        <div><label for="cxFecha">Fecha</label><input class="inp" id="cxFecha" type="date"></div>
-      </div>
-      <div class="btnrow" style="margin-top:16px">
-        <button class="btn2" id="cxGuardar" style="background:linear-gradient(150deg,var(--gold),var(--gold-2));color:#191203;border-color:transparent">Guardar</button>
-        <button class="btn2" id="cxCancelar">Cancelar</button>
-      </div>
-      <div class="nota" id="cxHint"></div>
-    </div>
   </div>
 
   <div id="cxGrupo" hidden>
@@ -1398,6 +1377,42 @@ body.acceso-on #winInstalar{z-index:100}
   <div class="win-top"><h2><button class="volver" id="cerrarCatMovs" aria-label="Volver">‹</button><span id="cmTitulo">—</span></h2></div>
   <p class="bajada" id="cmBajada"></p>
   <div id="cmCuerpo"></div>
+</div>
+
+<!-- Nueva cuenta por cobrar o por pagar -->
+<div class="win" id="winCxForm" hidden role="dialog" aria-label="Cuenta">
+  <div class="win-top"><h2><button class="volver" id="cerrarCxForm" aria-label="Volver">‹</button><span id="cxFormTitulo">Nueva cuenta</span></h2></div>
+  <div class="rec-form hoja-win" id="cxForm" hidden>
+    <div class="monto-row">
+      <button type="button" class="sig monbtn solo" id="cxMonBtn" aria-expanded="false" aria-label="Cambiar moneda">$</button>
+      <input id="cxMonto" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Monto">
+    </div>
+    <div class="mon-ops" id="cxMonOps" hidden></div>
+    <div class="mon-eq" id="cxMonEq" hidden></div>
+    <label for="cxCatBtn">Categoría</label>
+    <div class="picker" id="cxCatPick">
+      <button type="button" class="picker-btn" id="cxCatBtn" aria-haspopup="listbox" aria-expanded="false">
+        <span class="picker-val" id="cxCatVal"><span class="ph">Elegir</span></span>
+        <svg class="chev" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg>
+      </button>
+      <div class="picker-panel" id="cxCatPanel" hidden></div>
+    </div>
+    <label for="cxEnteBtn" id="cxEnteLbl">Quién</label>
+    <div class="picker" id="cxEntePick">
+      <button type="button" class="picker-btn" id="cxEnteBtn" aria-haspopup="listbox" aria-expanded="false">
+        <span class="picker-val" id="cxEnteVal"><span class="ph">Elegir</span></span>
+        <svg class="chev" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg>
+      </button>
+      <div class="picker-panel" id="cxEntePanel" hidden></div>
+    </div>
+    <div class="duo">
+      <div><label for="cxNota">Detalle</label><input class="inp" id="cxNota" type="text" autocomplete="off" maxlength="50" placeholder="Opcional"></div>
+      <div><label for="cxFecha">Fecha</label><input class="inp" id="cxFecha" type="date"></div>
+    </div>
+    <button class="save" id="cxGuardar">Guardar</button>
+    <div class="hint" id="cxHint"></div>
+    <div class="form-acc"><button class="linkbtn" id="cxCancelar">Cancelar</button></div>
+  </div>
 </div>
 
 <!-- Monedas -->
@@ -3820,15 +3835,35 @@ function abrirCxForm(c){
   $("cxFecha").value = c ? c.fecha : hoyISO();
   $("cxEnteLbl").textContent = t === "cobrar" ? "Qui\u00e9n te debe" : "A qui\u00e9n le debes";
   $("cxHint").textContent = "";
+  $("cxFormTitulo").textContent = c ? "Editar cuenta"
+    : (t === "cobrar" ? "Nueva cuenta por cobrar" : "Nueva cuenta por pagar");
   $("cxForm").hidden = false; $("cxNueva").hidden = true;
+  abrirWinReal("winCxForm");
 }
-function cerrarCxForm(){
+/* volver=true cuando lo cierra el usuario: ah\u00ed hay que devolverlo a la lista.
+   Sin la bandera se usa como limpieza interna y no navega (si no, cxInicio
+   volver\u00eda a abrir la ventana que lo llam\u00f3). */
+function cerrarCxForm(volver){
   cxEdit = null; $("cxForm").hidden = true; $("cxNueva").hidden = false;
   selCx.poner("CLP", 0); $("cxNota").value = "";
   cxCatSel = ""; cxEnteSel = ""; cxCatPanelAbierto(false); cxEntePanelAbierto(false);
+  if (volver && winAbierta === "winCxForm") volverACuentas();
+}
+/* se destapa la ventana de cuentas tal como estaba, sin pasar por abrirWinReal:
+   esa reinicia la vista y te sacar\u00eda del detalle o de la persona que mirabas */
+function volverACuentas(){
+  var f = $("winCxForm"), c = $("winCx");
+  f.classList.remove("on");
+  if (lento) f.hidden = true;
+  else setTimeout(function(){ if (!f.classList.contains("on")) f.hidden = true; }, 180);
+  c.hidden = false;
+  winAbierta = "winCx"; actualizarFab();
+  requestAnimationFrame(function(){ c.classList.add("on"); });
+  document.body.classList.add("win-abierta");
+  atrasLuego();
 }
 function cxFormPendiente(){
-  if ($("winCx").hidden || $("cxForm").hidden) return false;
+  if ($("winCxForm").hidden || $("cxForm").hidden) return false;
   return !!soloDigitos($("cxMonto").value) || !!cxEnteSel;
 }
 function cxEntePendiente(){
@@ -3844,8 +3879,11 @@ function cxAbonoPendiente(){
 $("cxTabCobrar").addEventListener("click", function(){ salirDe(function(){ cxTipo = "cobrar"; cxInicio(); }); });
 $("cxTabPagar").addEventListener("click", function(){ salirDe(function(){ cxTipo = "pagar"; cxInicio(); }); });
 $("cxTabNeto").addEventListener("click", function(){ salirDe(function(){ cxTipo = "neto"; cxInicio(); }); });
-$("cxNueva").addEventListener("click", function(){ abrirCxForm(null); if (!esMovil()) $("cxMonto").focus(); });
-$("cxCancelar").addEventListener("click", cerrarCxForm);
+$("cxNueva").addEventListener("click", function(){ abrirCxForm(null); });
+$("cxCancelar").addEventListener("click", function(){ cerrarCxForm(true); });
+$("cerrarCxForm").addEventListener("click", function(){
+  salirDe(function(){ cerrarCxForm(true); });
+});
 var selCx = selectorMoneda({ btn:"cxMonBtn", ops:"cxMonOps", eq:"cxMonEq", input:"cxMonto", fecha:"cxFecha" });
 $("cxGuardar").addEventListener("click", function(){
   var monto = selCx.clp();
@@ -3874,7 +3912,7 @@ $("cxGuardar").addEventListener("click", function(){
     }]);
   }
   sincronizarCuentas(); guardarCache(true);
-  cerrarCxForm(); pintarCx(); pintar();
+  cerrarCxForm(true); pintarCx(); pintar();
   avisar(editando ? "Cuenta actualizada" : "Cuenta creada");
 });
 
@@ -3892,10 +3930,9 @@ function cxIr(v, titulo){
 /* la flecha de arriba retrocede un paso, y en la lista cierra la pesta\u00f1a */
 function cxAtras(){
   if (cxVistaAct === "cxDet") return salirDe(cerrarCxDet);
-  /* con un formulario abierto, volver es cerrarlo y quedarse en la lista,
-     no salirse de cuentas entero */
-  if (!$("cxForm").hidden || !$("cxNtForm").hidden)
-    return salirDe(function(){ cerrarCxForm(); cerrarNtForm(); pintarCx(); });
+  /* con el formulario de neto abierto, volver es cerrarlo y quedarse en la lista */
+  if (!$("cxNtForm").hidden)
+    return salirDe(function(){ cerrarNtForm(); pintarCx(); });
   if (cxVistaAct !== "cxVista") return salirDe(cxInicio);
   salirDe(function(){ cxInicio(); cerrarWins(); });
 }
@@ -5020,7 +5057,7 @@ $("monRes").addEventListener("click", function(e){
   cargarTasas(null, c).then(function(){ if (cb) cb(c); guardarCache(); });
 });
 
-var SIN_FAB = ["winCx", "winRec", "winPresu", "winLogos"];
+var SIN_FAB = ["winCx", "winCxForm", "winRec", "winPresu", "winLogos"];
 function actualizarFab(){
   $("fab").classList.toggle("off", SIN_FAB.indexOf(winAbierta) >= 0);
 }
@@ -5037,7 +5074,7 @@ function abrirWinReal(id){
     calIr("calVista"); pintarCal();
   }
   else if (id === "winCx"){ cxInicio(); }
-  else if (id === "winRec" || id === "winLogos" || id === "winCatMovs"){ /* ya vienen pintadas */ }
+  else if (id === "winRec" || id === "winLogos" || id === "winCatMovs" || id === "winCxForm"){ /* ya vienen pintadas */ }
   else pintarCfg();
   var w = $(id);
   w.hidden = false;
@@ -5047,7 +5084,7 @@ function abrirWinReal(id){
   atrasLuego();
 }
 function cerrarWins(ya){
-  ["winPresu","winCfg","winInstalar","winCal","winLogos","winRec","winCatMovs","winCx"].forEach(function(id){
+  ["winPresu","winCfg","winInstalar","winCal","winLogos","winRec","winCatMovs","winCx","winCxForm"].forEach(function(id){
     var w = $(id);
     if (w.hidden) return;
     w.classList.remove("on");
@@ -5168,21 +5205,24 @@ function volverAtras(){
   }
   return false;
 }
-var guardaAtras = false, ignorarPop = false;
+/* Mientras haya algo abierto dejo UNA entrada de m\u00e1s en el historial, y nunca
+   la devuelvo yo: antes llamaba a history.back() al cerrar con los botones de la
+   pantalla y, como eso es as\u00edncrono, a veces se com\u00eda la entrada equivocada y
+   el siguiente atr\u00e1s sal\u00eda de la app. Ahora la entrada se repone despu\u00e9s de
+   cada atr\u00e1s y, si qued\u00f3 hu\u00e9rfana, el \u00faltimo atr\u00e1s la usa para salir. */
+var mias = 0;
 function ajustarAtras(){
-  var hay = algoAbierto();
-  if (hay && !guardaAtras){
-    try{ history.pushState({ mc: 1 }, ""); guardaAtras = true; }catch(e){}
-  } else if (!hay && guardaAtras){
-    guardaAtras = false; ignorarPop = true;
-    try{ history.back(); }catch(e){ ignorarPop = false; }
-  }
+  if (!algoAbierto() || mias) return;
+  try{ history.pushState({ mc: 1 }, ""); mias = 1; }catch(e){ mias = 0; }
 }
 function atrasLuego(){ setTimeout(ajustarAtras, 0); }
 window.addEventListener("popstate", function(){
-  if (ignorarPop){ ignorarPop = false; return; }
-  guardaAtras = false;
-  if (volverAtras()) atrasLuego();
+  var tenia = mias;
+  if (mias) mias--;
+  if (volverAtras()){ ajustarAtras(); return; }
+  /* no hab\u00eda nada que cerrar: si lo que se acaba de consumir era una entrada
+     m\u00eda que qued\u00f3 suelta, devuelvo el paso para que salir no cueste dos toques */
+  if (tenia) { try{ history.back(); }catch(e){} }
 });
 document.addEventListener("keydown", function(e){
   if (e.key !== "Escape") return;
