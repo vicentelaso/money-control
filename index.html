@@ -441,7 +441,9 @@ sup{font-family:"Inter Tight",system-ui,sans-serif;font-size:.54em;font-weight:6
 /* un formulario que ocupa su propia ventana se ve como la hoja de anotar:
    monto grande arriba, campos sueltos y un bot\u00f3n de guardar ancho */
 .hoja-win{background:none;border:none;padding:0 0 32px;margin:0}
-.hoja-win .monto-row{margin-bottom:4px}
+/* el mismo aire que en la hoja: si se aprieta, el enlace de monedas queda
+   montado sobre la línea del monto */
+.hoja-win .monto-row{margin-bottom:22px}
 /* el monto en grande, igual que en la hoja de anotar */
 .hoja-win .monto-row input{flex:1;min-width:0;background:none;border:none;padding:2px 0;
   font-family:"Fraunces",Georgia,serif;font-size:38px;letter-spacing:-.02em;color:var(--ink)}
@@ -1603,7 +1605,7 @@ body.acceso-on #winInstalar{z-index:100}
     <button class="btn2" id="cfgInstalar">Instalar la app</button></div>
   </div>
 
-  <div class="pie"><span>Money Control</span><span id="pieDatos"></span></div>
+  <div class="pie"><span>Money Control <b id="pieVer" style="font-weight:600;color:var(--muted)"></b></span><span id="pieDatos"></span></div>
 </div>
 
 <div class="win" id="winInstalar" hidden role="dialog" aria-label="Instalar la app">
@@ -2142,6 +2144,7 @@ function recortar(t){ return String(t == null ? "" : t).slice(0, MAX_TXT); }
    Todo se guarda convertido a pesos, así que los gastos de antes
    siguen intactos. El gasto recuerda en qué moneda se anotó.
    ============================================================ */
+var VERSION = "v54";
 var MON_TABLA = "AED|Dírham de los Emiratos Árabes Unidos|AED|2|Emiratos Árabes Unidos, Dubái;AFN|Afgani afgano|AFN|0|Afganistán;ALL|Lek albanés|ALL|0|Albania;AMD|Dram armenio|AMD|2|Armenia;ANG|Florín antillano|ANG|2|Curazao, Sint Maarten;AOA|Kuanza angoleño|AOA|2|Angola;ARS|Peso argentino|AR$|0|Argentina;AUD|Dólar australiano|AU$|2|Australia;AWG|Florín arubeño|AWG|2|Aruba;AZN|Manat azerbaiyano|AZN|2|Azerbaiyán;BAM|Marco convertible de Bosnia y Herzegovina|BAM|2|Bosnia y Herzegovina;BBD|Dólar barbadense|BBD|2|Barbados;BDT|Taka bangladesí|BDT|2|Bangladés;BGN|Leva búlgara|BGN|2|Bulgaria;BHD|Dinar bareiní|BHD|3|Baréin;BIF|Franco burundés|BIF|0|Burundi;BMD|Dólar bermudeño|BMD|2|Bermudas;BND|Dólar bruneano|BND|2|Brunéi;BOB|Boliviano|Bs|2|Bolivia;BRL|Real brasileño|R$|2|Brasil;BSD|Dólar bahameño|BSD|2|Bahamas;BTN|Gultrum butanés|BTN|2|Bután;BWP|Pula botsuano|BWP|2|Botsuana;BYN|Rublo bielorruso|BYN|2|Bielorrusia;BZD|Dólar beliceño|BZD|2|Belice;CAD|Dólar canadiense|CA$|2|Canadá;CDF|Franco congoleño|CDF|2|Congo;CHF|Franco suizo|CHF|2|Suiza, Liechtenstein;CLP|Peso chileno|$|0|Chile;CNY|Yuan|CN¥|2|China;COP|Peso colombiano|CO$|0|Colombia;CRC|Colón costarricense|CRC|2|Costa Rica;CUP|Peso cubano|CUP|2|Cuba;CVE|Escudo de Cabo Verde|CVE|2|Cabo Verde;CZK|Corona checa|CZK|2|Chequia, República Checa;DJF|Franco yibutiano|DJF|0|Yibuti;DKK|Corona danesa|DKK|2|Dinamarca;DOP|Peso dominicano|DOP|2|República Dominicana;DZD|Dinar argelino|DZD|2|Argelia;EGP|Libra egipcia|EGP|2|Egipto;ERN|Nakfa eritreo|ERN|2|Eritrea;ETB|Bir etíope|ETB|2|Etiopía;EUR|Euro|€|2|España, Alemania, Francia, Italia, Portugal, Países Bajos, Irlanda, Grecia, Bélgica, Austria;FJD|Dólar fiyiano|FJD|2|Fiyi;FKP|Libra malvinense|FKP|2|Islas Malvinas;GBP|Libra esterlina|£|2|Reino Unido, Inglaterra, Escocia;GEL|Lari georgiano|GEL|2|Georgia;GHS|Cedi ghanés|GHS|2|Ghana;GIP|Libra gibraltareña|GIP|2|Gibraltar;GMD|Dalasi gambiano|GMD|2|Gambia;GNF|Franco guineano|GNF|0|Guinea;GTQ|Quetzal guatemalteco|GTQ|2|Guatemala;GYD|Dólar guyanés|GYD|2|Guyana;HKD|Dólar hongkonés|HKD|2|Hong Kong;HNL|Lempira hondureño|HNL|2|Honduras;HRK|Kuna croata|HRK|2|Croacia;HTG|Gurde haitiano|HTG|2|Haití;HUF|Forinto húngaro|HUF|0|Hungría;IDR|Rupia indonesia|IDR|0|Indonesia, Bali;ILS|Nuevo séquel israelí|ILS|2|Israel;INR|Rupia india|INR|2|India;IQD|Dinar iraquí|IQD|0|Irak;IRR|Rial iraní|IRR|0|Irán;ISK|Corona islandesa|ISK|0|Islandia;JMD|Dólar jamaicano|JMD|2|Jamaica;JOD|Dinar jordano|JOD|3|Jordania;JPY|Yen|¥|0|Japón;KES|Chelín keniano|KES|2|Kenia;KGS|Som kirguís|KGS|2|Kirguistán;KHR|Riel camboyano|KHR|2|Camboya;KMF|Franco comorense|KMF|0|Comoras;KPW|Won norcoreano|KPW|0|Corea del Norte;KRW|Won surcoreano|₩|0|Corea del Sur;KWD|Dinar kuwaití|KWD|3|Kuwait;KYD|Dólar de las Islas Caimán|KYD|2|Islas Caimán;KZT|Tengue kazajo|KZT|2|Kazajistán;LAK|Kip laosiano|LAK|0|Laos;LBP|Libra libanesa|LBP|0|Líbano;LKR|Rupia esrilanquesa|LKR|2|Sri Lanka;LRD|Dólar liberiano|LRD|2|Liberia;LSL|Loti lesotense|LSL|2|Lesoto;LYD|Dinar libio|LYD|3|Libia;MAD|Dírham marroquí|MAD|2|Marruecos;MDL|Leu moldavo|MDL|2|Moldavia;MGA|Ariari malgache|MGA|0|Madagascar;MKD|Dinar macedonio|MKD|2|Macedonia del Norte;MMK|Kiat de Myanmar|MMK|0|Birmania, Myanmar;MNT|Tugrik mongol|MNT|2|Mongolia;MOP|Pataca macaense|MOP|2|Macao;MRU|Uguiya mauritano|MRU|2|Mauritania;MUR|Rupia mauriciana|MUR|2|Mauricio;MVR|Rufiya maldiva|MVR|2|Maldivas;MWK|Kuacha malauí|MWK|2|Malaui;MXN|Peso mexicano|MX$|2|México;MYR|Ringit malasio|MYR|2|Malasia;MZN|Metical mozambiqueño|MZN|2|Mozambique;NAD|Dólar namibio|NAD|2|Namibia;NGN|Naira nigeriano|NGN|2|Nigeria;NIO|Córdoba oro|NIO|2|Nicaragua;NOK|Corona noruega|NOK|2|Noruega;NPR|Rupia nepalí|NPR|2|Nepal;NZD|Dólar neozelandés|NZ$|2|Nueva Zelanda;OMR|Rial omaní|OMR|3|Omán;PAB|Balboa panameño|PAB|2|Panamá;PEN|Sol peruano|S/|2|Perú;PGK|Kina papú|PGK|2|Papúa Nueva Guinea;PHP|Peso filipino|PHP|2|Filipinas;PKR|Rupia pakistaní|PKR|0|Pakistán;PLN|Esloti polaco|PLN|2|Polonia;PYG|Guaraní|₲|0|Paraguay;QAR|Rial catarí|QAR|2|Catar;RON|Leu rumano|RON|2|Rumania;RSD|Dinar serbio|RSD|2|Serbia;RUB|Rublo ruso|RUB|2|Rusia;RWF|Franco ruandés|RWF|0|Ruanda;SAR|Rial saudí|SAR|2|Arabia Saudita;SBD|Dólar salomonense|SBD|2|Islas Salomón;SCR|Rupia seychellense|SCR|2|Seychelles;SDG|Libra sudanesa|SDG|2|Sudán;SEK|Corona sueca|SEK|2|Suecia;SGD|Dólar singapurense|SGD|2|Singapur;SHP|Libra de Santa Elena|SHP|2|Santa Elena;SLE|Leona sierraleonesa|SLE|2|Sierra Leona;SOS|Chelín somalí|SOS|0|Somalia;SRD|Dólar surinamés|SRD|2|Surinam;SSP|Libra sursudanesa|SSP|2|Sudán del Sur;STN|Dobra santotomense|STN|2|Santo Tomé y Príncipe;SYP|Libra siria|SYP|0|Siria;SZL|Lilangeni esuatiní|SZL|2|Esuatini;THB|Bat tailandés|THB|2|Tailandia;TJS|Somoni tayiko|TJS|2|Tayikistán;TMT|Manat turcomano|TMT|2|Turkmenistán;TND|Dinar tunecino|TND|3|Túnez;TOP|Paanga tongano|TOP|2|Tonga;TRY|Lira turca|TRY|2|Turquía;TTD|Dólar de Trinidad y Tobago|TTD|2|Trinidad y Tobago;TWD|Nuevo dólar taiwanés|TWD|2|Taiwán;TZS|Chelín tanzano|TZS|2|Tanzania;UAH|Grivna ucraniana|UAH|2|Ucrania;UGX|Chelín ugandés|UGX|0|Uganda;USD|Dólar|US$|2|Estados Unidos, Ecuador, El Salvador, Panamá;UYU|Peso uruguayo|UY$|2|Uruguay;UZS|Sum uzbeko|UZS|2|Uzbekistán;VES|Bolívar venezolano|VES|2|Venezuela;VND|Dong vietnamita|VND|0|Vietnam;VUV|Vatu vanuatense|VUV|0|Vanuatu;WST|Tala samoano|WST|2|Samoa;XAF|Franco CFA de África Central|XAF|0|Camerún, Gabón, Chad;XCD|Dólar del Caribe Oriental|XCD|2|Antigua, Granada, Santa Lucía;XOF|Franco CFA de África Occidental|XOF|0|Senegal, Costa de Marfil, Malí;XPF|Franco CFP|XPF|0|Polinesia Francesa, Tahití, Nueva Caledonia;YER|Rial yemení|YER|0|Yemen;ZAR|Rand sudafricano|ZAR|2|Sudáfrica;ZMW|Kuacha zambiano|ZMW|2|Zambia;ZWL|Dólar zimbabuense|ZWL|2|Zimbabue";
 var MONEDAS = {};
 (function(){
@@ -5173,14 +5176,6 @@ $("backdrop").addEventListener("click", function(){
    Funciona dejando una entrada de m\u00e1s en el historial mientras hay
    algo abierto, y sac\u00e1ndola cuando se cierra todo por otro camino.
    ============================================================ */
-function algoAbierto(){
-  return !!(confOk || tourPaso >= 0 || !$("winMon").hidden || winAbierta
-    || document.body.classList.contains("hoja-abierta") || tabActual !== "mes");
-}
-/* El bot\u00f3n de atr\u00e1s no inventa nada: aprieta el mismo \u2039 o \u00d7 que ves en
-   pantalla. As\u00ed, si ese bot\u00f3n retrocede dentro de la ventana en vez de cerrarla
-   \u2014 del detalle de un d\u00eda al calendario, del editor a la lista de categor\u00edas \u2014
-   atr\u00e1s hace exactamente lo mismo, sin tener que repetir esa l\u00f3gica ac\u00e1. */
 function botonVolverDe(cont){
   var l = cont.querySelectorAll(".volver");
   for (var i = 0; i < l.length; i++){
@@ -5205,24 +5200,27 @@ function volverAtras(){
   }
   return false;
 }
-/* Mientras haya algo abierto dejo UNA entrada de m\u00e1s en el historial, y nunca
-   la devuelvo yo: antes llamaba a history.back() al cerrar con los botones de la
-   pantalla y, como eso es as\u00edncrono, a veces se com\u00eda la entrada equivocada y
-   el siguiente atr\u00e1s sal\u00eda de la app. Ahora la entrada se repone despu\u00e9s de
-   cada atr\u00e1s y, si qued\u00f3 hu\u00e9rfana, el \u00faltimo atr\u00e1s la usa para salir. */
+/* Dejo SIEMPRE una entrada de historial reservada y la repongo despu\u00e9s de cada
+   atr\u00e1s. As\u00ed el bot\u00f3n de Android nunca se lleva la app de golpe: cada toque
+   deshace un paso, el mismo que har\u00eda el \u2039 o la \u00d7 de la pantalla.
+   Cuando ya no queda nada que deshacer no repongo la entrada y aviso: el
+   siguiente toque sale. Nunca devuelvo pasos por mi cuenta \u2014 eso es as\u00edncrono
+   y era lo que de repente cerraba la app sola. */
 var mias = 0;
-function ajustarAtras(){
-  if (!algoAbierto() || mias) return;
-  try{ history.pushState({ mc: 1 }, ""); mias = 1; }catch(e){ mias = 0; }
+function armarAtras(){
+  if (mias) return;
+  try{
+    /* si la página se recargó, la entrada que puse antes sigue ahí: la reuso en
+       vez de apilar otra, si no cada recarga sumaba un toque de más para salir */
+    if (history.state && history.state.mc){ mias = 1; return; }
+    history.pushState({ mc: 1 }, ""); mias = 1;
+  }catch(e){ mias = 0; }
 }
-function atrasLuego(){ setTimeout(ajustarAtras, 0); }
+function atrasLuego(){ setTimeout(armarAtras, 0); }
 window.addEventListener("popstate", function(){
-  var tenia = mias;
   if (mias) mias--;
-  if (volverAtras()){ ajustarAtras(); return; }
-  /* no hab\u00eda nada que cerrar: si lo que se acaba de consumir era una entrada
-     m\u00eda que qued\u00f3 suelta, devuelvo el paso para que salir no cueste dos toques */
-  if (tenia) { try{ history.back(); }catch(e){} }
+  if (volverAtras()){ armarAtras(); return; }
+  avisar("Toca atr\u00e1s de nuevo para salir");
 });
 document.addEventListener("keydown", function(e){
   if (e.key !== "Escape") return;
@@ -6195,6 +6193,7 @@ $("monActualizar").addEventListener("click", function(){
 });
 
 function pintarCfg(){
+  if ($("pieVer")) $("pieVer").textContent = VERSION;
   $("secCuenta").hidden = !usuario;
   var pm = primerMes();
   if (pm){
@@ -6795,6 +6794,7 @@ function arrancarApp(){
     preguntarTopeMes();
   }, 1400);
   setTimeout(copiaDiaria, 3000);          /* sin cuenta no hay nada que esperar */
+  armarAtras();                           /* el botón de atrás queda armado desde el arranque */
 }
 iniciarCuenta();
 })();
